@@ -1,0 +1,61 @@
+name: Compilar y distribuir APK a Firebase
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-distribute:
+    name: Build APK & Firebase App Distribution
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Verificar secreto de Firebase
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          if [ -z "$FIREBASE_SERVICE_ACCOUNT" ]; then
+            echo "::error::Falta el secreto FIREBASE_SERVICE_ACCOUNT en Settings -> Secrets and variables -> Actions."
+            exit 1
+          fi
+
+      - name: Configurar Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Preparar keystore de debug y permisos de Gradle
+        run: |
+          base64 -d debug.keystore.base64 > debug.keystore
+          chmod +x gradlew
+
+      - name: Configurar Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Compilar APK de debug firmado
+        run: ./gradlew assembleDebug --no-daemon --stacktrace
+
+      - name: Preparar notas de versión
+        id: release_notes
+        run: |
+          COMMIT_MSG=$(git log -1 --pretty=%s | tr '\r\n' ' ')
+          echo "note=Build #${GITHUB_RUN_NUMBER} (${GITHUB_SHA::7}): ${COMMIT_MSG}" >> "$GITHUB_OUTPUT"
+
+      - name: Subir APK a Firebase App Distribution
+        uses: wzieba/Firebase-Distribution-Github-Action@v1
+        with:
+          appId: "1:495086430801:android:479066724991f3a7466670"
+          serviceCredentialsFileContent: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          file: app/build/outputs/apk/debug/app-debug.apk
+          testers: ${{ vars.FIREBASE_TESTERS || 'thiagocipres27@gmail.com' }}
+          releaseNotes: ${{ steps.release_notes.outputs.note }}

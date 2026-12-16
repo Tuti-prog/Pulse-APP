@@ -1,0 +1,87 @@
+{
+  "entities": {
+    "Expense": {
+      "title": "Expense",
+      "description": "Personal expense record in ARS or USD.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "title": { "type": "string", "description": "Short expense label (1..120 chars)." },
+        "amount": { "type": "number", "description": "Positive expense amount." },
+        "currency": { "type": "string", "enum": ["ARS", "USD"] },
+        "category": { "type": "string", "enum": ["COMIDA", "TRANSPORTE", "SERVICIOS", "COMPRAS", "SALUD", "OCIO", "OTROS"] },
+        "occurredAtMillis": { "type": "integer", "description": "Epoch millis when the expense occurred." },
+        "note": { "type": "string", "description": "Optional note (max 300 chars)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": ["userId", "title", "amount", "currency", "category", "occurredAtMillis", "createdAt", "updatedAt"]
+    },
+    "TaskItem": {
+      "title": "TaskItem",
+      "description": "Actionable to-do task with optional due time and reminder.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "title": { "type": "string", "description": "Task title (1..160 chars)." },
+        "notes": { "type": "string", "description": "Optional notes (max 500 chars)." },
+        "priority": { "type": "string", "enum": ["HIGH", "MEDIUM", "LOW"] },
+        "dueAtMillis": { "type": "integer", "description": "Optional due epoch millis." },
+        "reminderAtMillis": { "type": "integer", "description": "Optional reminder epoch millis." },
+        "completed": { "type": "boolean", "description": "Whether the task is completed." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": ["userId", "title", "priority", "completed", "createdAt", "updatedAt"]
+    },
+    "DailyMaterial": {
+      "title": "DailyMaterial",
+      "description": "Everyday essential material or checklist item.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "name": { "type": "string", "description": "Item name (1..120 chars)." },
+        "category": { "type": "string", "description": "Item group label (1..60 chars)." },
+        "routineGroup": { "type": "string", "enum": ["DIARIO", "TRABAJO", "SALIDA"] },
+        "packed": { "type": "boolean", "description": "Checked for today." },
+        "essential": { "type": "boolean", "description": "Pinned as daily essential." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": ["userId", "name", "category", "routineGroup", "packed", "essential", "createdAt", "updatedAt"]
+    },
+    "UserPreferences": {
+      "title": "UserPreferences",
+      "description": "Per-user app settings for currency and daily materials brief.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "primaryCurrency": { "type": "string", "enum": ["ARS", "USD"] },
+        "morningBriefEnabled": { "type": "boolean" },
+        "morningBriefHour": { "type": "integer" },
+        "morningBriefMinute": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": ["userId", "primaryCurrency", "morningBriefEnabled", "morningBriefHour", "morningBriefMinute", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/Expense" },
+      "description": "User-scoped expense records synced across devices."
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/TaskItem" },
+      "description": "User-scoped pending tasks with reminder timestamps."
+    },
+    "/users/{userId}/materials/{materialId}": {
+      "schema": { "$ref": "#/entities/DailyMaterial" },
+      "description": "User-scoped daily materials and essentials checklist."
+    },
+    "/users/{userId}/preferences/{prefId}": {
+      "schema": { "$ref": "#/entities/UserPreferences" },
+      "description": "User-scoped preferences including primary currency (ARS/USD) and morning brief time."
+    }
+  }
+}

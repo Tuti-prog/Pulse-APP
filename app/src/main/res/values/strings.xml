@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">Pulso</string>
+    <string name="auth_title">Tu día entero, en sincronía</string>
+    <string name="auth_subtitle">Gastos en ARS/USD, tareas, materiales diarios y Google Calendar en tiempo real.</string>
+    <string name="auth_sign_in_google">Continuar con Google</string>
+    <string name="tab_hoy">Hoy</string>
+    <string name="tab_agenda">Agenda</string>
+    <string name="tab_gastos">Gastos</string>
+    <string name="tab_tareas">Tareas</string>
+    <string name="quick_capture_hint">Escríbeme: ej. "Gasté 15000 en almuerzo, mañana 10hs dentista..."</string>
+    <string name="notification_channel_reminders_name">Avisos y recordatorios</string>
+    <string name="notification_channel_reminders_desc">Notificaciones de tareas pendientes, citas de agenda y materiales diarios.</string>
+    <string name="notification_channel_brief_name">Resumen matutino</string>
+    <string name="notification_channel_brief_desc">Recordatorio diario de tus materiales esenciales antes de salir.</string>
+</resources>

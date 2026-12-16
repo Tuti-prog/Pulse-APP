@@ -1,0 +1,6 @@
+{
+  "name": "Pulso",
+  "description": "Asistente diario de gastos en ARS/USD, tareas pendientes, materiales diarios y agenda conectada a Google Calendar.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

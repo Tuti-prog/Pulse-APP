@@ -19,13 +19,24 @@ jobs:
       - name: Descargar repositorio
         uses: actions/checkout@v4
 
-      - name: Verificar secreto de Firebase
+      - name: Verificar secretos y configuración de Firebase
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
         run: |
           if [ -z "$FIREBASE_SERVICE_ACCOUNT" ]; then
             echo "::error::Falta el secreto FIREBASE_SERVICE_ACCOUNT en Settings -> Secrets and variables -> Actions."
             exit 1
+          fi
+
+          if [ ! -f app/google-services.json ]; then
+            if [ -n "$GOOGLE_SERVICES_JSON" ]; then
+              mkdir -p app
+              printf '%s\n' "$GOOGLE_SERVICES_JSON" > app/google-services.json
+            else
+              echo "::error::Falta app/google-services.json en el repo y también falta el secreto GOOGLE_SERVICES_JSON en Settings -> Secrets and variables -> Actions."
+              exit 1
+            fi
           fi
 
       - name: Configurar Java 17

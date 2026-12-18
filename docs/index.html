@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pulso — Tu día entero, en sincronía</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080b10;
+      --surface: #111621;
+      --border: #1e2636;
+      --text: #f3f6fb;
+      --muted: #98a4b8;
+      --emerald: #2ee59d;
+      --blue: #64b5f6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 40px 20px;
+    }
+    .container { max-width: 720px; margin: 0 auto; }
+    .badge {
+      display: inline-block;
+      color: var(--emerald);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    h1 { font-size: 2.2rem; line-height: 1.2; margin-bottom: 14px; }
+    p.lead { color: var(--muted); font-size: 1.05rem; margin-bottom: 28px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .card h2 { font-size: 1rem; margin-bottom: 6px; color: var(--emerald); }
+    .card p { font-size: 0.92rem; color: var(--muted); }
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: space-between;
+    }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <span class="badge">Pulso · Asistente Diario</span>
+    <h1>Tu día entero, en sincronía</h1>
+    <p class="lead">
+      Pulso es una aplicación Android personal para registrar gastos en ARS y USD, organizar tareas,
+      controlar materiales diarios y sincronizar tu agenda con Google Workspace.
+    </p>
+
+    <section class="grid">
+      <div class="card">
+        <h2>Captura en lenguaje natural</h2>
+        <p>Escribe frases cotidianas para crear gastos, tareas o eventos automáticamente.</p>
+      </div>
+      <div class="card">
+        <h2>Gastos en ARS y USD</h2>
+        <p>Control mensual por categoría con conversión unificada a pesos argentinos.</p>
+      </div>
+      <div class="card">
+        <h2>Google Workspace</h2>
+        <p>Sincronización opcional con Google Calendar, Google Tasks y Google Sheets.</p>
+      </div>
+    </section>
+
+    <footer>
+      <span>Contacto: <a href="mailto:thiagocipres27@gmail.com">thiagocipres27@gmail.com</a></span>
+      <a href="privacy.html">Política de Privacidad</a>
+    </footer>
+  </main>
+</body>
+</html>

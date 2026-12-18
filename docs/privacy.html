@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Política de Privacidad — Pulso</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080b10;
+      --surface: #111621;
+      --border: #1e2636;
+      --text: #f3f6fb;
+      --muted: #98a4b8;
+      --emerald: #2ee59d;
+      --blue: #64b5f6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 40px 20px;
+    }
+    .container { max-width: 720px; margin: 0 auto; }
+    h1 { font-size: 1.9rem; margin-bottom: 8px; }
+    .updated { color: var(--muted); font-size: 0.9rem; margin-bottom: 24px; }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+    h2 { font-size: 1.05rem; color: var(--emerald); margin-bottom: 8px; }
+    p, li { color: var(--muted); font-size: 0.95rem; }
+    ul { padding-left: 18px; margin-top: 6px; }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .back { display: inline-block; margin-top: 12px; font-size: 0.92rem; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>Política de Privacidad de Pulso</h1>
+    <p class="updated">Última actualización: diciembre de 2026</p>
+
+    <section>
+      <h2>1. Datos que recopilamos</h2>
+      <p>
+        Pulso utiliza Inicio de sesión con Google (Firebase Authentication) para identificar tu cuenta y
+        almacenar de forma privada tus gastos, tareas, materiales diarios y preferencias en Cloud Firestore.
+      </p>
+    </section>
+
+    <section>
+      <h2>2. Uso de APIs de Google Workspace</h2>
+      <p>Si decides autorizar integraciones opcionales, Pulso solicita acceso únicamente para:</p>
+      <ul>
+        <li><strong>Google Calendar:</strong> leer, crear y actualizar tus eventos desde la app.</li>
+        <li><strong>Google Tasks:</strong> sincronizar tus tareas pendientes.</li>
+        <li><strong>Google Sheets:</strong> exportar e importar tus registros cuando lo solicites.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>3. Privacidad y control de tus datos</h2>
+      <p>
+        Tus datos se almacenan aislados bajo tu propio identificador de usuario y no se venden ni comparten
+        con terceros para publicidad. Puedes revocar el acceso en cualquier momento desde la configuración de tu cuenta de Google.
+      </p>
+    </section>
+
+    <section>
+      <h2>4. Contacto</h2>
+      <p>
+        Para consultas o eliminación de datos, escribe a
+        <a href="mailto:thiagocipres27@gmail.com">thiagocipres27@gmail.com</a>.
+      </p>
+    </section>
+
+    <a class="back" href="index.html">← Volver a Pulso</a>
+  </main>
+</body>
+</html>

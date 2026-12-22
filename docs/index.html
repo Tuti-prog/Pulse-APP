@@ -3,128 +3,1382 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pulso — Tu día entero, en sincronía</title>
+  <meta name="theme-color" content="#080b10" />
+  <meta name="description" content="Descargá Pulso para Android. Gastos en ARS y USD unificados, captura en lenguaje natural, tareas, materiales diarios y Google Workspace." />
+  <title>Pulso — Descarga oficial para Android</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23080b10'/%3E%3Cpath d='M10 34h10l6-14 8 28 7-18 4 4h9' fill='none' stroke='%232ee59d' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='49' cy='18' r='4.5' fill='%2364b5f6'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       color-scheme: dark;
       --bg: #080b10;
-      --surface: #111621;
-      --border: #1e2636;
+      --bg-soft: #0d121b;
+      --surface: #111723;
+      --surface-hover: #161e2e;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.14);
       --text: #f3f6fb;
       --muted: #98a4b8;
+      --muted-dim: #6f7c91;
       --emerald: #2ee59d;
+      --emerald-dim: rgba(46, 229, 157, 0.12);
       --blue: #64b5f6;
+      --blue-dim: rgba(100, 181, 246, 0.12);
+      --amber: #f5b749;
+      --amber-dim: rgba(245, 183, 73, 0.12);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --max-w: 1120px;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 60% 45% at 18% 0%, rgba(46, 229, 157, 0.12), transparent 65%),
+        radial-gradient(ellipse 50% 40% at 88% 8%, rgba(100, 181, 246, 0.10), transparent 60%);
       color: var(--text);
       line-height: 1.6;
-      padding: 40px 20px;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
     }
-    .container { max-width: 720px; margin: 0 auto; }
-    .badge {
-      display: inline-block;
-      color: var(--emerald);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      margin-bottom: 12px;
+
+    a {
+      color: inherit;
+      text-decoration: none;
     }
-    h1 { font-size: 2.2rem; line-height: 1.2; margin-bottom: 14px; }
-    p.lead { color: var(--muted); font-size: 1.05rem; margin-bottom: 28px; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-      margin-bottom: 32px;
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 22px;
     }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(8, 11, 16, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
     }
-    .card h2 { font-size: 1rem; margin-bottom: 6px; color: var(--emerald); }
-    .card p { font-size: 0.92rem; color: var(--muted); }
-    footer {
-      border-top: 1px solid var(--border);
-      padding-top: 20px;
-      font-size: 0.9rem;
-      color: var(--muted);
+
+    .topbar-inner {
       display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      justify-content: space-between;
-    }
-    a { color: var(--blue); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .cta-row {
-      display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 30px;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
     }
-    .btn-download {
+
+    .brand {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.08rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
       background: var(--emerald);
       color: var(--bg);
       font-weight: 700;
-      font-size: 0.96rem;
+      font-size: 0.86rem;
+      padding: 9px 15px;
+      border-radius: 999px;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .nav-cta:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 64px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 48px;
+      align-items: center;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--emerald-dim);
+      border: 1px solid rgba(46, 229, 157, 0.28);
+      color: var(--emerald);
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+    }
+
+    h1 {
+      font-size: clamp(2.25rem, 5vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.07;
+      letter-spacing: -0.035em;
+      margin-bottom: 18px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(95deg, var(--emerald) 0%, var(--blue) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-lead {
+      color: var(--muted);
+      font-size: 1.06rem;
+      max-width: 540px;
+      margin-bottom: 28px;
+    }
+
+    .download-panel {
+      background: linear-gradient(180deg, rgba(22, 30, 46, 0.8), rgba(13, 18, 27, 0.92));
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .btn-primary {
+      flex: 1 1 220px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 52px;
       padding: 13px 22px;
       border-radius: 14px;
-      text-decoration: none;
+      background: var(--emerald);
+      color: var(--bg);
+      font-weight: 800;
+      font-size: 0.98rem;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, opacity 0.16s ease;
+      box-shadow: 0 8px 24px rgba(46, 229, 157, 0.22);
     }
-    .btn-download:hover {
-      opacity: 0.92;
-      text-decoration: none;
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 28px rgba(46, 229, 157, 0.30);
     }
-    .cta-note {
-      font-size: 0.85rem;
+
+    .btn-secondary {
+      flex: 0 1 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 52px;
+      padding: 13px 18px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .release-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 18px;
+      font-size: 0.82rem;
       color: var(--muted);
+    }
+
+    .release-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .release-meta strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .release-notes-box {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.83rem;
+      color: var(--muted);
+      display: none;
+    }
+
+    .release-notes-box.visible {
+      display: block;
+    }
+
+    .release-notes-label {
+      color: var(--blue);
+      font-weight: 600;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .release-notes-text {
+      white-space: pre-line;
+      word-break: break-word;
+    }
+
+    .quick-links {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .quick-links a {
+      color: var(--blue);
+      font-weight: 500;
+    }
+
+    .quick-links a:hover {
+      text-decoration: underline;
+    }
+
+    /* Interactive Phone Mockup */
+    .preview-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .phone-frame {
+      width: 100%;
+      max-width: 318px;
+      background: #0a0e15;
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      border-radius: 38px;
+      padding: 14px;
+      box-shadow:
+        0 30px 70px rgba(0, 0, 0, 0.65),
+        0 0 0 6px rgba(255, 255, 255, 0.02);
+      position: relative;
+    }
+
+    .phone-notch {
+      width: 82px;
+      height: 18px;
+      border-radius: 999px;
+      background: #05070b;
+      margin: 0 auto 12px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .phone-screen {
+      background: #080b10;
+      border-radius: 26px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 448px;
+    }
+
+    .phone-body {
+      flex: 1;
+      padding: 16px 14px 12px;
+    }
+
+    .phone-panel {
+      display: none;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .phone-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .mock-greeting {
+      font-size: 0.72rem;
+      color: var(--emerald);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .mock-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .mock-input {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid rgba(46, 229, 157, 0.28);
+      border-radius: 13px;
+      padding: 9px 10px;
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .mock-input-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 8px;
+      background: var(--emerald);
+      color: var(--bg);
+      display: grid;
+      place-items: center;
+      margin-left: auto;
+      font-weight: 800;
+      font-size: 0.78rem;
+      flex-shrink: 0;
+    }
+
+    .mock-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 12px;
+      margin-bottom: 9px;
+    }
+
+    .mock-card-label {
+      font-size: 0.68rem;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .mock-amount {
+      font-size: 1.28rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .mock-sub {
+      font-size: 0.68rem;
+      color: var(--emerald);
+      margin-top: 2px;
+    }
+
+    .mock-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.77rem;
+      padding: 7px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .mock-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .mock-pill {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.64rem;
+      font-weight: 600;
+    }
+
+    .pill-green { background: var(--emerald-dim); color: var(--emerald); }
+    .pill-blue { background: var(--blue-dim); color: var(--blue); }
+    .pill-amber { background: var(--amber-dim); color: var(--amber); }
+
+    .mock-rate-tabs {
+      display: flex;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+
+    .mock-rate-btn {
+      flex: 1;
+      padding: 5px 6px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.68rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mock-rate-btn.active {
+      background: var(--emerald-dim);
+      border-color: rgba(46, 229, 157, 0.4);
+      color: var(--emerald);
+    }
+
+    .mock-bar {
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      overflow: hidden;
+      margin-top: 5px;
+    }
+
+    .mock-bar > div {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--emerald);
+    }
+
+    .phone-nav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--border);
+      background: rgba(17, 23, 35, 0.92);
+      padding: 6px;
+      gap: 4px;
+    }
+
+    .phone-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted-dim);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 7px 4px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .phone-tab.active {
+      background: var(--emerald-dim);
+      color: var(--emerald);
+    }
+
+    .preview-caption {
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: var(--muted-dim);
+    }
+
+    /* Sections */
+    .section {
+      padding: 56px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-head {
+      max-width: 600px;
+      margin-bottom: 32px;
+    }
+
+    .section-kicker {
+      color: var(--emerald);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.55rem, 3vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 10px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    /* Feature Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      transition: border-color 0.18s ease, transform 0.18s ease, background 0.18s ease;
+    }
+
+    .feature-card:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+      transform: translateY(-2px);
+    }
+
+    .feature-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 14px;
+    }
+
+    .feature-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .feature-card p {
+      color: var(--muted);
+      font-size: 0.89rem;
+      line-height: 1.55;
+    }
+
+    /* Install Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .step-card {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+    }
+
+    .step-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--emerald-dim);
+      border: 1px solid rgba(46, 229, 157, 0.3);
+      color: var(--emerald);
+      font-weight: 800;
+      font-size: 0.88rem;
+      display: grid;
+      place-items: center;
+      margin-bottom: 14px;
+    }
+
+    .step-card h3 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .step-card p {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .info-banner {
+      margin-top: 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--blue-dim);
+      border: 1px solid rgba(100, 181, 246, 0.28);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+    }
+
+    .info-banner strong {
+      color: var(--text);
+      display: block;
+      font-size: 0.94rem;
+      margin-bottom: 3px;
+    }
+
+    .info-banner p {
+      color: #c8dcf0;
+      font-size: 0.87rem;
+    }
+
+    /* FAQ */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 780px;
+    }
+
+    details.faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      transition: border-color 0.15s ease;
+    }
+
+    details.faq-item[open] {
+      border-color: var(--border-strong);
+    }
+
+    details.faq-item summary {
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    details.faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.faq-item summary::after {
+      content: "+";
+      color: var(--emerald);
+      font-size: 1.25rem;
+      font-weight: 500;
+      line-height: 1;
+    }
+
+    details.faq-item[open] summary::after {
+      content: "−";
+    }
+
+    details.faq-item p {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* Bottom CTA */
+    .bottom-cta {
+      background: linear-gradient(125deg, rgba(46, 229, 157, 0.10), rgba(100, 181, 246, 0.08));
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 36px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .bottom-cta h2 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .bottom-cta p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 38px;
+      margin-top: 40px;
+      color: var(--muted);
+      font-size: 0.87rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #172030;
+      border: 1px solid rgba(46, 229, 157, 0.4);
+      color: var(--text);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 60;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 920px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding: 36px 0 48px;
+      }
+
+      .features-grid,
+      .steps-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+      }
+
+      .features-grid,
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cta-row {
+        flex-direction: column;
+      }
+
+      .btn-primary,
+      .btn-secondary {
+        width: 100%;
+      }
     }
   </style>
 </head>
 <body>
-  <main class="container">
-    <span class="badge">Pulso · Asistente Diario</span>
-    <h1>Tu día entero, en sincronía</h1>
-    <p class="lead">
-      Pulso es una aplicación Android personal para registrar gastos en ARS y USD, organizar tareas,
-      controlar materiales diarios y sincronizar tu agenda con Google Workspace.
-    </p>
-
-    <div class="cta-row">
-      <a class="btn-download" href="https://github.com/tuti-prog/Pulse-APP/releases/latest/download/Pulso.apk">
-        Descargar APK para Android
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#inicio">
+        <svg class="brand-icon" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="16" fill="#080b10" />
+          <path d="M10 34h10l6-14 8 28 7-18 4 4h9" fill="none" stroke="#2ee59d" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="49" cy="18" r="4.5" fill="#64b5f6" />
+        </svg>
+        <span>Pulso</span>
       </a>
-      <span class="cta-note">Siempre descarga la última versión disponible.</span>
-    </div>
 
-    <section class="grid">
-      <div class="card">
-        <h2>Captura en lenguaje natural</h2>
-        <p>Escribe frases cotidianas para crear gastos, tareas o eventos automáticamente.</p>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#funciones">Funciones</a>
+        <a href="#instalar">Cómo instalar</a>
+        <a href="#faq">Preguntas</a>
+        <a href="privacy.html">Privacidad</a>
+      </nav>
+
+      <a class="nav-cta" id="header-download" href="https://github.com/tuti-prog/Pulse-APP/releases/latest/download/Pulso.apk">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="7 10 12 15 17 10" />
+          <line x1="12" y1="15" x2="12" y2="3" />
+        </svg>
+        Descargar APK
+      </a>
+    </div>
+  </header>
+
+  <main id="inicio" class="container">
+    <section class="hero">
+      <div>
+        <div class="status-pill" id="status-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="status-text">Android 7.0+ · Descarga directa oficial</span>
+        </div>
+
+        <h1>Tu día entero,<br /><span class="gradient-text">en sincronía.</span></h1>
+
+        <p class="hero-lead">
+          Registrá gastos en pesos y dólares unificados, organizá tareas, materiales diarios y tu agenda de
+          Google Workspace desde una app rápida, clara y en modo oscuro real.
+        </p>
+
+        <div class="download-panel">
+          <div class="cta-row">
+            <a
+              id="main-download"
+              class="btn-primary"
+              href="https://github.com/tuti-prog/Pulse-APP/releases/latest/download/Pulso.apk"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span id="download-btn-label">Descargar Pulso (.apk)</span>
+            </a>
+
+            <button type="button" class="btn-secondary" id="copy-link-btn">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              Copiar enlace
+            </button>
+          </div>
+
+          <div class="release-meta">
+            <span>Versión: <strong id="meta-version">Última</strong></span>
+            <span>Tamaño: <strong id="meta-size">APK Android</strong></span>
+            <span>Actualizado: <strong id="meta-date">Automático</strong></span>
+          </div>
+
+          <div class="release-notes-box" id="release-notes-box">
+            <span class="release-notes-label">Novedades de esta versión</span>
+            <p class="release-notes-text" id="release-notes-text"></p>
+          </div>
+        </div>
+
+        <div class="quick-links">
+          <a href="#instalar">Ver guía de instalación</a>
+          <a href="https://github.com/tuti-prog/Pulse-APP/releases" target="_blank" rel="noopener noreferrer">Todas las versiones</a>
+          <a href="#ios">¿Usás iPhone?</a>
+        </div>
       </div>
-      <div class="card">
-        <h2>Gastos en ARS y USD</h2>
-        <p>Control mensual por categoría con conversión unificada a pesos argentinos.</p>
-      </div>
-      <div class="card">
-        <h2>Google Workspace</h2>
-        <p>Sincronización opcional con Google Calendar, Google Tasks y Google Sheets.</p>
+
+      <div class="preview-wrapper">
+        <div class="phone-frame" aria-label="Vista previa interactiva de la aplicación Pulso">
+          <div class="phone-notch" aria-hidden="true"></div>
+          <div class="phone-screen">
+            <div class="phone-body">
+              <!-- Tab: Hoy -->
+              <div class="phone-panel active" id="panel-hoy">
+                <div class="mock-greeting">Pulso · Vista previa</div>
+                <div class="mock-title">Tu resumen de hoy</div>
+
+                <div class="mock-input">
+                  <span>“Gasté 15 dólares en almuerzo”</span>
+                  <span class="mock-input-dot" aria-hidden="true">↗</span>
+                </div>
+
+                <div class="mock-card">
+                  <div class="mock-card-label">Total del mes (en pesos)</div>
+                  <div class="mock-amount">$ 184.500</div>
+                  <div class="mock-sub">Incluye gastos en ARS + USD convertidos</div>
+                </div>
+
+                <div class="mock-card">
+                  <div class="mock-card-label">Pendientes y materiales</div>
+                  <div class="mock-row">
+                    <span>Enviar presupuesto</span>
+                    <span class="mock-pill pill-amber">Hoy</span>
+                  </div>
+                  <div class="mock-row">
+                    <span>Cargador y llaves</span>
+                    <span class="mock-pill pill-green">Listo</span>
+                  </div>
+                  <div class="mock-row">
+                    <span>Reunión de equipo</span>
+                    <span class="mock-pill pill-blue">16:00</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tab: Agenda -->
+              <div class="phone-panel" id="panel-agenda">
+                <div class="mock-greeting">Google Workspace</div>
+                <div class="mock-title">Agenda conectada</div>
+
+                <div class="mock-card">
+                  <div class="mock-row">
+                    <div>
+                      <div style="font-weight: 600;">Reunión de equipo</div>
+                      <div style="font-size: 0.68rem; color: var(--muted);">Hoy · 16:00 – 17:00</div>
+                    </div>
+                    <span class="mock-pill pill-blue">Calendar</span>
+                  </div>
+                  <div class="mock-row">
+                    <div>
+                      <div style="font-weight: 600;">Turno dentista</div>
+                      <div style="font-size: 0.68rem; color: var(--muted);">Mañana · 10:30</div>
+                    </div>
+                    <span class="mock-pill pill-amber">Aviso</span>
+                  </div>
+                  <div class="mock-row">
+                    <div>
+                      <div style="font-weight: 600;">Repasar notas semanales</div>
+                      <div style="font-size: 0.68rem; color: var(--muted);">Google Tasks</div>
+                    </div>
+                    <span class="mock-pill pill-green">Sync</span>
+                  </div>
+                </div>
+
+                <div class="mock-card">
+                  <div class="mock-card-label">Control desde la PC</div>
+                  <div style="font-size: 0.76rem; color: var(--muted); margin-top: 3px;">
+                    Sincronización opcional con Calendar, Tasks, Sheets y panel local por Wi-Fi.
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tab: Gastos -->
+              <div class="phone-panel" id="panel-gastos">
+                <div class="mock-greeting">ARS + USD unificados</div>
+                <div class="mock-title">Gastos del mes</div>
+
+                <div class="mock-rate-tabs" role="tablist" aria-label="Cotización de ejemplo">
+                  <button type="button" class="mock-rate-btn active" data-rate="MEP" data-total="$ 184.500">MEP</button>
+                  <button type="button" class="mock-rate-btn" data-rate="Blue" data-total="$ 186.200">Blue</button>
+                  <button type="button" class="mock-rate-btn" data-rate="Oficial" data-total="$ 179.900">Oficial</button>
+                </div>
+
+                <div class="mock-card">
+                  <div class="mock-card-label" id="mock-rate-label">Total consolidado · dólar MEP</div>
+                  <div class="mock-amount" id="mock-rate-total">$ 184.500</div>
+                </div>
+
+                <div class="mock-card">
+                  <div class="mock-card-label">Por categoría</div>
+                  <div style="margin-top: 8px; font-size: 0.74rem;">
+                    <div style="display:flex; justify-content:space-between;"><span>Comida</span><span>46%</span></div>
+                    <div class="mock-bar"><div style="width:46%;"></div></div>
+                  </div>
+                  <div style="margin-top: 10px; font-size: 0.74rem;">
+                    <div style="display:flex; justify-content:space-between;"><span>Servicios</span><span>32%</span></div>
+                    <div class="mock-bar"><div style="width:32%; background: var(--blue);"></div></div>
+                  </div>
+                  <div style="margin-top: 10px; font-size: 0.74rem;">
+                    <div style="display:flex; justify-content:space-between;"><span>Transporte</span><span>22%</span></div>
+                    <div class="mock-bar"><div style="width:22%; background: var(--amber);"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="phone-nav" role="tablist" aria-label="Pantallas de ejemplo">
+              <button type="button" class="phone-tab active" data-target="panel-hoy" role="tab" aria-selected="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />
+                </svg>
+                Hoy
+              </button>
+              <button type="button" class="phone-tab" data-target="panel-agenda" role="tab" aria-selected="false">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="2" />
+                  <line x1="16" y1="2" x2="16" y2="6" />
+                  <line x1="8" y1="2" x2="8" y2="6" />
+                  <line x1="3" y1="10" x2="21" y2="10" />
+                </svg>
+                Agenda
+              </button>
+              <button type="button" class="phone-tab" data-target="panel-gastos" role="tab" aria-selected="false">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="12" y1="1" x2="12" y2="23" />
+                  <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                </svg>
+                Gastos
+              </button>
+            </div>
+          </div>
+        </div>
+        <span class="preview-caption">Tocá las pestañas del teléfono para explorar (datos ilustrativos).</span>
       </div>
     </section>
 
-    <footer>
-      <span>Contacto: <a href="mailto:thiagocipres27@gmail.com">thiagocipres27@gmail.com</a></span>
-      <a href="privacy.html">Política de Privacidad</a>
-    </footer>
+    <section class="section" id="funciones">
+      <div class="section-head">
+        <span class="section-kicker">Funciones</span>
+        <h2>Todo lo que necesitás en el día, sin ruido</h2>
+        <p>Pensada para abrirse rápido, escribir en lenguaje natural y mantener tus cuentas y agenda ordenadas.</p>
+      </div>
+
+      <div class="features-grid">
+        <article class="feature-card">
+          <div class="feature-icon" style="background: var(--emerald-dim); color: var(--emerald);">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z" />
+            </svg>
+          </div>
+          <h3>Captura inteligente</h3>
+          <p>Escribí frases como “Gasté 15 dólares en almuerzo” o “Reunión mañana a las 4pm” y Pulso crea el registro solo.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon" style="background: var(--emerald-dim); color: var(--emerald);">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="5" width="20" height="14" rx="2" />
+              <line x1="2" y1="10" x2="22" y2="10" />
+            </svg>
+          </div>
+          <h3>Gastos en ARS y USD</h3>
+          <p>Visualizá siempre el total consolidado en pesos argentinos eligiendo cotización MEP, Blue u Oficial.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon" style="background: var(--blue-dim); color: var(--blue);">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="2" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+            </svg>
+          </div>
+          <h3>Google Workspace</h3>
+          <p>Conectá de forma opcional Google Calendar, Google Tasks y Google Sheets con tu propia cuenta.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon" style="background: var(--amber-dim); color: var(--amber);">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 11l3 3L22 4" />
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+            </svg>
+          </div>
+          <h3>Tareas y materiales</h3>
+          <p>Checklists de rutina diaria, trabajo o salida con recordatorios para no olvidarte nada clave.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon" style="background: var(--blue-dim); color: var(--blue);">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="3" width="20" height="14" rx="2" />
+              <line x1="8" y1="21" x2="16" y2="21" />
+              <line x1="12" y1="17" x2="12" y2="21" />
+            </svg>
+          </div>
+          <h3>Gestión desde PC</h3>
+          <p>Abrí el panel web local desde tu computadora en el mismo Wi-Fi o exportá tus gastos a planillas.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon" style="background: var(--emerald-dim); color: var(--emerald);">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+          </div>
+          <h3>Cuenta privada y libre</h3>
+          <p>Entrá con cualquier correo de Google. Tus gastos, tareas y preferencias quedan aislados bajo tu usuario.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="instalar">
+      <div class="section-head">
+        <span class="section-kicker">Instalación</span>
+        <h2>Listo en menos de un minuto</h2>
+        <p>Seguí estos tres pasos desde tu teléfono Android. No hace falta desinstalar para actualizar.</p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3>Descargá el archivo</h3>
+          <p>Tocá el botón <strong>Descargar Pulso (.apk)</strong> arriba para bajar siempre la última versión compilada.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3>Permití la instalación</h3>
+          <p>Abrí el archivo descargado y, si Android lo solicita, activá <strong>Permitir desde esta fuente</strong>.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3>Iniciá sesión</h3>
+          <p>Entrá con cualquier cuenta de Google y empezá a registrar tus gastos, tareas y eventos al instante.</p>
+        </div>
+      </div>
+
+      <div class="info-banner" id="ios">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#64b5f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:2px;" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" />
+          <line x1="12" y1="16" x2="12" y2="12" />
+          <line x1="12" y1="8" x2="12.01" y2="8" />
+        </svg>
+        <div>
+          <strong>¿Usás iPhone (iOS)?</strong>
+          <p>
+            El archivo <code>.apk</code> funciona exclusivamente en dispositivos <strong>Android</strong>. En iPhone todavía
+            no hay instalador nativo disponible; si tenés acceso al panel local de un Android en tu mismo Wi-Fi,
+            podés consultarlo desde Safari.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="section-head">
+        <span class="section-kicker">Preguntas frecuentes</span>
+        <h2>Dudas comunes al instalar</h2>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>¿Qué hago si Google Play Protect muestra un aviso?</summary>
+          <p>Es normal al instalar una app fuera de Play Store. Tocá <strong>Más detalles</strong> y luego <strong>Instalar de todos modos</strong> para completar la instalación.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>¿Qué significa “Google no verificó esta app” al conectar Calendar?</summary>
+          <p>Aparece una sola vez al habilitar Google Calendar, Tasks o Sheets mientras termina la verificación de marca. Tocá <strong>Configuración avanzada → Ir a Pulso (no seguro)</strong> para autorizar tu cuenta.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>¿Se borran mis datos cuando descargo una versión nueva?</summary>
+          <p>No. Todas las versiones usan la misma firma digital y guardan tus datos en la nube con tu cuenta de Google, así que se actualiza encima sin perder nada.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>¿Cualquiera puede registrarse con su correo?</summary>
+          <p>Sí, la app está abierta en producción para que cualquier usuario pueda iniciar sesión con su propia cuenta de Google.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="section" style="border-top: none; padding-top: 12px;">
+      <div class="bottom-cta">
+        <div>
+          <h2>Llevá Pulso en tu Android</h2>
+          <p>Descargá la última versión o compartí esta página con tus amigos.</p>
+        </div>
+        <a class="btn-primary" style="flex: 0 0 auto;" href="https://github.com/tuti-prog/Pulse-APP/releases/latest/download/Pulso.apk">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          Descargar última versión
+        </a>
+      </div>
+    </section>
   </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 Pulso · Contacto: <a href="mailto:thiagocipres27@gmail.com" style="color: var(--blue);">thiagocipres27@gmail.com</a></span>
+      <div class="footer-links">
+        <a href="privacy.html">Política de Privacidad</a>
+        <a href="https://github.com/tuti-prog/Pulse-APP/releases" target="_blank" rel="noopener noreferrer">Versiones</a>
+        <a href="https://github.com/tuti-prog/Pulse-APP" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Enlace copiado</div>
+
+  <script>
+    (function () {
+      const DEFAULT_APK_URL = "https://github.com/tuti-prog/Pulse-APP/releases/latest/download/Pulso.apk";
+      const REPO_API_URL = "https://api.github.com/repos/tuti-prog/Pulse-APP/releases/latest";
+
+      // Tabs del teléfono de vista previa
+      const tabs = document.querySelectorAll(".phone-tab");
+      const panels = document.querySelectorAll(".phone-panel");
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const targetId = tab.getAttribute("data-target");
+          tabs.forEach((t) => {
+            t.classList.toggle("active", t === tab);
+            t.setAttribute("aria-selected", t === tab ? "true" : "false");
+          });
+          panels.forEach((p) => p.classList.toggle("active", p.id === targetId));
+        });
+      });
+
+      // Selector de cotización en vista previa de gastos
+      const rateButtons = document.querySelectorAll(".mock-rate-btn");
+      const rateLabel = document.getElementById("mock-rate-label");
+      const rateTotal = document.getElementById("mock-rate-total");
+      rateButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          rateButtons.forEach((b) => b.classList.toggle("active", b === btn));
+          const rate = btn.getAttribute("data-rate");
+          const total = btn.getAttribute("data-total");
+          if (rateLabel) rateLabel.textContent = "Total consolidado · dólar " + rate;
+          if (rateTotal) rateTotal.textContent = total;
+        });
+      });
+
+      // Copiar enlace de la página
+      const copyBtn = document.getElementById("copy-link-btn");
+      const toast = document.getElementById("toast");
+      let toastTimer = null;
+
+      function showToast(msg) {
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+      }
+
+      if (copyBtn) {
+        copyBtn.addEventListener("click", async () => {
+          const url = window.location.href.split("#")[0];
+          try {
+            await navigator.clipboard.writeText(url);
+            showToast("Enlace de descarga copiado");
+          } catch (_) {
+            showToast("Copiá la dirección del navegador");
+          }
+        });
+      }
+
+      // Cargar datos reales de la última versión en GitHub Releases
+      function formatBytes(bytes) {
+        if (!bytes || bytes <= 0) return "APK Android";
+        const mb = bytes / (1024 * 1024);
+        return mb.toFixed(1).replace(".", ",") + " MB";
+      }
+
+      function formatDate(iso) {
+        if (!iso) return "Reciente";
+        try {
+          return new Date(iso).toLocaleDateString("es-AR", {
+            day: "numeric",
+            month: "short",
+            year: "numeric"
+          });
+        } catch (_) {
+          return "Reciente";
+        }
+      }
+
+      fetch(REPO_API_URL, { headers: { Accept: "application/vnd.github+json" } })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((release) => {
+          if (!release || !release.tag_name) return;
+
+          const statusText = document.getElementById("status-text");
+          const metaVersion = document.getElementById("meta-version");
+          const metaSize = document.getElementById("meta-size");
+          const metaDate = document.getElementById("meta-date");
+          const mainBtnLabel = document.getElementById("download-btn-label");
+          const notesBox = document.getElementById("release-notes-box");
+          const notesText = document.getElementById("release-notes-text");
+
+          if (statusText) statusText.textContent = "Versión " + release.tag_name + " · Lista para descargar";
+          if (metaVersion) metaVersion.textContent = release.tag_name;
+          if (metaDate) metaDate.textContent = formatDate(release.published_at);
+          if (mainBtnLabel) mainBtnLabel.textContent = "Descargar Pulso " + release.tag_name;
+
+          const apkAsset = Array.isArray(release.assets)
+            ? release.assets.find((a) => typeof a.name === "string" && a.name.toLowerCase().endsWith(".apk"))
+            : null;
+
+          if (apkAsset) {
+            if (metaSize) metaSize.textContent = formatBytes(apkAsset.size);
+            if (
+              typeof apkAsset.browser_download_url === "string" &&
+              apkAsset.browser_download_url.startsWith("https://github.com/tuti-prog/Pulse-APP/")
+            ) {
+              const safeUrl = apkAsset.browser_download_url;
+              const mainLink = document.getElementById("main-download");
+              const headerLink = document.getElementById("header-download");
+              if (mainLink) mainLink.setAttribute("href", safeUrl);
+              if (headerLink) headerLink.setAttribute("href", safeUrl);
+            }
+          } else {
+            const mainLink = document.getElementById("main-download");
+            if (mainLink) mainLink.setAttribute("href", DEFAULT_APK_URL);
+          }
+
+          if (typeof release.body === "string" && release.body.trim().length > 0 && notesBox && notesText) {
+            notesText.textContent = release.body.trim().slice(0, 260);
+            notesBox.classList.add("visible");
+          }
+        })
+        .catch(() => {
+          // Mantiene el enlace permanente de fallback sin interrumpir la experiencia
+        });
+    })();
+  </script>
 </body>
 </html>

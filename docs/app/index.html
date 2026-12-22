@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#080b10" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Pulso" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Pulso Web — Asistente Diario</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <link rel="icon" type="image/png" href="./icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Vista de carga -->
+  <section id="view-loading" class="screen-center" aria-label="Cargando Pulso">
+    <div class="spinner" role="status"></div>
+    <p style="margin-top: 14px; color: var(--muted); font-size: 0.9rem;">Conectando con Pulso...</p>
+  </section>
+
+  <!-- Vista de configuración inicial (solo visible si falta appId en firebase-config.js) -->
+  <section id="view-setup" class="screen-center hidden" aria-label="Configuración Web de Firebase">
+    <div class="card-box">
+      <div class="brand-row">
+        <img class="brand-logo" src="./icon-192.png" alt="Logo de Pulso" />
+        <div>
+          <div class="brand-kicker">Pulso Web · iPhone / PWA</div>
+          <div class="brand-name">Último paso de conexión</div>
+        </div>
+      </div>
+
+      <p class="auth-subtitle">
+        Para conectar esta versión web con el mismo Firebase que tu app Android, habilitá estos 2 datos en
+        <strong>Firebase Console</strong> (<code class="code-chip">gen-lang-client-0146076987</code>):
+      </p>
+
+      <div class="setup-steps">
+        <div class="setup-step">
+          <strong>1. Registrar la app Web</strong>
+          Configuración del proyecto → Tus apps → ícono <code>&lt;/&gt;</code>. Copiá el valor de <code>appId</code>
+          (y <code>apiKey</code> si fuera distinta).
+        </div>
+        <div class="setup-step">
+          <strong>2. Autorizar el dominio</strong>
+          Authentication → Configuración → Dominios autorizados → agregá:
+          <br />
+          <code class="code-chip">tuti-prog.github.io</code>
+        </div>
+      </div>
+
+      <div id="setup-error" class="error-box hidden"></div>
+
+      <form id="setup-form">
+        <div class="field">
+          <label for="setup-app-id">Firebase Web appId</label>
+          <input id="setup-app-id" type="text" placeholder="1:495086430801:web:..." autocomplete="off" required />
+        </div>
+        <div class="field">
+          <label for="setup-api-key">apiKey (opcional, ya precargada)</label>
+          <input id="setup-api-key" type="text" autocomplete="off" />
+        </div>
+        <button type="submit" class="btn-primary">Guardar y abrir Pulso</button>
+      </form>
+
+      <p class="ios-tip">
+        Para que tus amigos entren sin ver esta pantalla, pegá el <code>appId</code> en
+        <code>docs/app/firebase-config.js</code> y subilo a GitHub.
+      </p>
+    </div>
+  </section>
+
+  <!-- Vista de inicio de sesión -->
+  <section id="view-auth" class="screen-center hidden" aria-label="Iniciar sesión">
+    <div class="card-box">
+      <div class="brand-row">
+        <img class="brand-logo" src="./icon-192.png" alt="Logo de Pulso" />
+        <div>
+          <div class="brand-kicker">Pulso · Web & iPhone</div>
+          <div class="brand-name">Tu día en sincronía</div>
+        </div>
+      </div>
+
+      <h1 class="auth-title">Mismos datos en Android, iPhone y PC</h1>
+      <p class="auth-subtitle">
+        Iniciá sesión con cualquier cuenta de Google para gestionar tus gastos en ARS/USD, tareas y materiales en tiempo real.
+      </p>
+
+      <div class="feature-pills">
+        <div class="feature-pill">
+          <span class="feature-pill-dot" style="background: var(--emerald-dim); color: var(--emerald);">✦</span>
+          <span>Captura rápida en español (“Gasté 15 dólares en almuerzo”)</span>
+        </div>
+        <div class="feature-pill">
+          <span class="feature-pill-dot" style="background: var(--emerald-dim); color: var(--emerald);">$</span>
+          <span>Total consolidado en pesos (MEP, Blue u Oficial)</span>
+        </div>
+        <div class="feature-pill">
+          <span class="feature-pill-dot" style="background: var(--blue-dim); color: var(--blue);">✓</span>
+          <span>Tareas y materiales sincronizados con la nube</span>
+        </div>
+      </div>
+
+      <div id="auth-error" class="error-box hidden"></div>
+
+      <button type="button" id="google-signin-btn" class="btn-primary">
+        <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" d="M21.8 10.2h-9.6v3.7h5.6c-.5 2.4-2.6 4.1-5.6 4.1a6 6 0 1 1 3.9-10.6l2.8-2.8A10 10 0 1 0 12.2 22c5.4 0 9.6-3.9 9.6-9.8 0-.7-.1-1.3-.2-2z" />
+        </svg>
+        <span>Continuar con Google</span>
+      </button>
+
+      <div class="ios-tip" id="ios-install-hint">
+        <strong>¿Estás en iPhone?</strong> Abrí esta página en Safari, tocá el ícono de
+        <strong>Compartir</strong> y elegí <strong>“Agregar a inicio”</strong> para instalarla como app.
+      </div>
+    </div>
+  </section>
+
+  <!-- App principal -->
+  <div id="view-app" class="app-shell hidden">
+    <header class="app-header">
+      <div class="header-left">
+        <img class="header-logo" src="./icon-192.png" alt="Logo de Pulso" />
+        <div style="min-width: 0;">
+          <div class="header-title">Pulso</div>
+          <div class="header-sub" id="user-email-label">Sincronizado</div>
+        </div>
+      </div>
+      <div style="display: flex; gap: 6px;">
+        <button type="button" class="icon-btn" id="refresh-rates-btn" title="Actualizar dólar" aria-label="Actualizar cotización del dólar">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 2v6h-6" />
+            <path d="M3 12a9 9 0 0 1 15-6.7L21 8" />
+            <path d="M3 22v-6h6" />
+            <path d="M21 12a9 9 0 0 1-15 6.7L3 16" />
+          </svg>
+        </button>
+        <button type="button" class="icon-btn" id="account-btn" title="Cuenta y ajustes" aria-label="Cuenta y ajustes">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="app-content">
+      <!-- Barra de captura inteligente -->
+      <form class="capture-form" id="quick-capture-form">
+        <input
+          id="quick-capture-input"
+          class="capture-input"
+          type="text"
+          placeholder="Ej: Gasté 15 dólares en almuerzo..."
+          autocomplete="off"
+        />
+        <button type="submit" class="capture-submit" aria-label="Agregar registro">↗</button>
+      </form>
+
+      <!-- Tab: Hoy -->
+      <section class="tab-panel active" id="tab-hoy">
+        <div class="summary-card">
+          <div class="card-kicker">
+            <span>Total del mes (en pesos)</span>
+            <span id="hoy-rate-tag">MEP</span>
+          </div>
+          <div class="big-amount" id="hoy-total-ars">$ 0</div>
+          <div class="amount-sub" id="hoy-breakdown">Cargando gastos...</div>
+          <div class="rate-chips" id="hoy-rates-strip"></div>
+        </div>
+
+        <div class="mini-stats">
+          <div class="stat-card">
+            <div class="stat-label">Tareas pendientes</div>
+            <div class="stat-value" id="hoy-pending-tasks">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Materiales listos</div>
+            <div class="stat-value" id="hoy-materials-progress">0/0</div>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <h2 class="section-title">Próximas tareas</h2>
+          <button type="button" class="section-action" id="hoy-add-task-btn">+ Nueva</button>
+        </div>
+        <div class="list-stack" id="hoy-tasks-list"></div>
+
+        <div class="section-header">
+          <h2 class="section-title">Últimos gastos</h2>
+          <button type="button" class="section-action" id="hoy-add-expense-btn">+ Gasto</button>
+        </div>
+        <div class="list-stack" id="hoy-expenses-list"></div>
+      </section>
+
+      <!-- Tab: Gastos -->
+      <section class="tab-panel" id="tab-gastos">
+        <div class="summary-card">
+          <div class="card-kicker">
+            <span>Total consolidado en ARS</span>
+            <span id="gastos-count">0 mov.</span>
+          </div>
+          <div class="big-amount" id="gastos-total-ars">$ 0</div>
+          <div class="amount-sub" id="gastos-breakdown"></div>
+          <div class="rate-chips" id="gastos-rate-selector">
+            <button type="button" class="chip active" data-rate-kind="MEP">MEP</button>
+            <button type="button" class="chip" data-rate-kind="BLUE">Blue</button>
+            <button type="button" class="chip" data-rate-kind="OFICIAL">Oficial</button>
+          </div>
+        </div>
+
+        <div class="cat-bars hidden" id="gastos-cat-bars"></div>
+
+        <div class="section-header">
+          <h2 class="section-title">Movimientos</h2>
+          <button type="button" class="section-action" id="gastos-add-btn">+ Agregar gasto</button>
+        </div>
+        <div class="list-stack" id="gastos-list"></div>
+      </section>
+
+      <!-- Tab: Tareas -->
+      <section class="tab-panel" id="tab-tareas">
+        <div class="section-header" style="margin-top: 2px;">
+          <h2 class="section-title">Tareas</h2>
+          <button type="button" class="section-action" id="tareas-add-btn">+ Nueva tarea</button>
+        </div>
+        <div class="filter-row" id="tareas-filter-row">
+          <button type="button" class="chip active" data-task-filter="PENDING">Pendientes</button>
+          <button type="button" class="chip" data-task-filter="ALL">Todas</button>
+          <button type="button" class="chip" data-task-filter="DONE">Completadas</button>
+        </div>
+        <div class="list-stack" id="tareas-list"></div>
+      </section>
+
+      <!-- Tab: Materiales -->
+      <section class="tab-panel" id="tab-materiales">
+        <div class="section-header" style="margin-top: 2px;">
+          <h2 class="section-title">Materiales diarios</h2>
+          <div style="display:flex; gap: 4px;">
+            <button type="button" class="section-action" id="materiales-reset-btn" style="color: var(--amber);">Reiniciar</button>
+            <button type="button" class="section-action" id="materiales-add-btn">+ Nuevo</button>
+          </div>
+        </div>
+        <div class="filter-row" id="materiales-filter-row">
+          <button type="button" class="chip active" data-mat-filter="ALL">Todos</button>
+          <button type="button" class="chip" data-mat-filter="DIARIO">Diario</button>
+          <button type="button" class="chip" data-mat-filter="TRABAJO">Trabajo</button>
+          <button type="button" class="chip" data-mat-filter="SALIDA">Salida</button>
+        </div>
+        <div class="list-stack" id="materiales-list"></div>
+      </section>
+    </main>
+
+    <!-- Navegación inferior -->
+    <nav class="bottom-nav" aria-label="Secciones de Pulso">
+      <button type="button" class="nav-tab active" data-tab="hoy">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />
+        </svg>
+        Hoy
+      </button>
+      <button type="button" class="nav-tab" data-tab="gastos">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="12" y1="1" x2="12" y2="23" />
+          <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+        </svg>
+        Gastos
+      </button>
+      <button type="button" class="nav-tab" data-tab="tareas">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 11l3 3L22 4" />
+          <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+        </svg>
+        Tareas
+      </button>
+      <button type="button" class="nav-tab" data-tab="materiales">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <path d="M16 10a4 4 0 0 1-8 0" />
+        </svg>
+        Materiales
+      </button>
+    </nav>
+  </div>
+
+  <!-- Sheet modal reutilizable -->
+  <div id="sheet-backdrop" class="sheet-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="sheet" id="sheet-content">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div id="sheet-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -3,106 +3,102 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#080b10" />
+  <meta name="theme-color" content="#07090D" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Pulso" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <title>Pulso Web — Asistente Diario</title>
+  <title>Pulso — Tu día entero, en sincronía</title>
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
   <link rel="icon" type="image/png" href="./icon-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css?v=3" />
 </head>
 <body>
-  <!-- Vista de carga -->
+  <!-- Cargando -->
   <section id="view-loading" class="screen-center" aria-label="Cargando Pulso">
     <div class="spinner" role="status"></div>
-    <p style="margin-top: 14px; color: var(--muted); font-size: 0.9rem;">Conectando con Pulso...</p>
+    <p style="margin-top: 14px; color: var(--text-secondary); font-size: 0.9rem;">Cargando Pulso...</p>
   </section>
 
-  <!-- Vista de configuración inicial (solo visible si falta appId en firebase-config.js) -->
-  <section id="view-setup" class="screen-center hidden" aria-label="Configuración Web de Firebase">
-    <div class="card-box">
-      <div class="brand-row">
-        <img class="brand-logo" src="./icon-192.png" alt="Logo de Pulso" />
-        <div>
-          <div class="brand-kicker">Pulso Web · iPhone / PWA</div>
-          <div class="brand-name">Último paso de conexión</div>
-        </div>
-      </div>
-
-      <p class="auth-subtitle">
-        Para conectar esta versión web con el mismo Firebase que tu app Android, habilitá estos 2 datos en
-        <strong>Firebase Console</strong> (<code class="code-chip">gen-lang-client-0146076987</code>):
+  <!-- Setup (solo si falta appId en firebase-config.js) -->
+  <section id="view-setup" class="screen-center hidden" aria-label="Configurar Firebase Web">
+    <div class="setup-card">
+      <h1 class="screen-heading" style="margin-bottom: 8px;">Conectar Pulso Web</h1>
+      <p class="auth-subtitle" style="margin-bottom: 14px;">
+        Ingresá el <code>appId</code> Web de Firebase (<code class="code-chip">gen-lang-client-0146076987</code>) y
+        autorizá <code class="code-chip">tuti-prog.github.io</code>.
       </p>
-
-      <div class="setup-steps">
-        <div class="setup-step">
-          <strong>1. Registrar la app Web</strong>
-          Configuración del proyecto → Tus apps → ícono <code>&lt;/&gt;</code>. Copiá el valor de <code>appId</code>
-          (y <code>apiKey</code> si fuera distinta).
-        </div>
-        <div class="setup-step">
-          <strong>2. Autorizar el dominio</strong>
-          Authentication → Configuración → Dominios autorizados → agregá:
-          <br />
-          <code class="code-chip">tuti-prog.github.io</code>
-        </div>
-      </div>
-
       <div id="setup-error" class="error-box hidden"></div>
-
       <form id="setup-form">
         <div class="field">
           <label for="setup-app-id">Firebase Web appId</label>
           <input id="setup-app-id" type="text" placeholder="1:495086430801:web:..." autocomplete="off" required />
         </div>
         <div class="field">
-          <label for="setup-api-key">apiKey (opcional, ya precargada)</label>
+          <label for="setup-api-key">apiKey Web</label>
           <input id="setup-api-key" type="text" autocomplete="off" />
         </div>
         <button type="submit" class="btn-primary">Guardar y abrir Pulso</button>
       </form>
-
-      <p class="ios-tip">
-        Para que tus amigos entren sin ver esta pantalla, pegá el <code>appId</code> en
-        <code>docs/app/firebase-config.js</code> y subilo a GitHub.
-      </p>
     </div>
   </section>
 
-  <!-- Vista de inicio de sesión -->
+  <!-- AuthScreen (idéntica a AuthScreen.kt) -->
   <section id="view-auth" class="screen-center hidden" aria-label="Iniciar sesión">
-    <div class="card-box">
-      <div class="brand-row">
-        <img class="brand-logo" src="./icon-192.png" alt="Logo de Pulso" />
-        <div>
-          <div class="brand-kicker">Pulso · Web & iPhone</div>
-          <div class="brand-name">Tu día en sincronía</div>
+    <div class="auth-container">
+      <div class="hero-banner">
+        <img src="./icon-192.png" alt="Logo de Pulso" />
+        <div class="hero-badge">
+          <span class="hero-badge-dot" aria-hidden="true"></span>
+          <span>PULSO · TU DÍA EN SINCRONÍA</span>
         </div>
       </div>
 
-      <h1 class="auth-title">Mismos datos en Android, iPhone y PC</h1>
+      <h1 class="auth-title">Tu día entero, en sincronía</h1>
       <p class="auth-subtitle">
-        Iniciá sesión con cualquier cuenta de Google para gestionar tus gastos en ARS/USD, tareas y materiales en tiempo real.
+        Gastos en ARS/USD, tareas, materiales diarios y Google Calendar en tiempo real.
       </p>
 
-      <div class="feature-pills">
-        <div class="feature-pill">
-          <span class="feature-pill-dot" style="background: var(--emerald-dim); color: var(--emerald);">✦</span>
-          <span>Captura rápida en español (“Gasté 15 dólares en almuerzo”)</span>
+      <div class="auth-features">
+        <div class="auth-pill">
+          <div class="auth-pill-icon" style="background: rgba(46, 229, 157, 0.14); color: var(--emerald);">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/></svg>
+          </div>
+          <div>
+            <strong>Captura en lenguaje natural</strong>
+            <span>Escribe libremente gastos, citas o materiales y se ordenan solos.</span>
+          </div>
         </div>
-        <div class="feature-pill">
-          <span class="feature-pill-dot" style="background: var(--emerald-dim); color: var(--emerald);">$</span>
-          <span>Total consolidado en pesos (MEP, Blue u Oficial)</span>
+        <div class="auth-pill">
+          <div class="auth-pill-icon" style="background: rgba(100, 181, 246, 0.14); color: var(--sky);">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </div>
+          <div>
+            <strong>Google Calendar bidireccional</strong>
+            <span>Consulta y modifica tu calendario entre teléfono, iPhone y PC.</span>
+          </div>
         </div>
-        <div class="feature-pill">
-          <span class="feature-pill-dot" style="background: var(--blue-dim); color: var(--blue);">✓</span>
-          <span>Tareas y materiales sincronizados con la nube</span>
+        <div class="auth-pill">
+          <div class="auth-pill-icon" style="background: rgba(46, 229, 157, 0.14); color: var(--emerald);">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          </div>
+          <div>
+            <strong>Gastos en ARS y USD</strong>
+            <span>Resumen mensual unificado en pesos por categoría y cotización.</span>
+          </div>
+        </div>
+        <div class="auth-pill">
+          <div class="auth-pill-icon" style="background: rgba(255, 183, 77, 0.14); color: var(--amber);">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          </div>
+          <div>
+            <strong>Avisos y materiales diarios</strong>
+            <span>Control rápido para tareas, citas y elementos clave.</span>
+          </div>
         </div>
       </div>
 
@@ -110,196 +106,324 @@
 
       <button type="button" id="google-signin-btn" class="btn-primary">
         <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true">
-          <path fill="currentColor" d="M21.8 10.2h-9.6v3.7h5.6c-.5 2.4-2.6 4.1-5.6 4.1a6 6 0 1 1 3.9-10.6l2.8-2.8A10 10 0 1 0 12.2 22c5.4 0 9.6-3.9 9.6-9.8 0-.7-.1-1.3-.2-2z" />
+          <path fill="currentColor" d="M21.8 10.2h-9.6v3.7h5.6c-.5 2.4-2.6 4.1-5.6 4.1a6 6 0 1 1 3.9-10.6l2.8-2.8A10 10 0 1 0 12.2 22c5.4 0 9.6-3.9 9.6-9.8 0-.7-.1-1.3-.2-2z"/>
         </svg>
         <span>Continuar con Google</span>
       </button>
 
-      <div class="ios-tip" id="ios-install-hint">
-        <strong>¿Estás en iPhone?</strong> Abrí esta página en Safari, tocá el ícono de
-        <strong>Compartir</strong> y elegí <strong>“Agregar a inicio”</strong> para instalarla como app.
+      <div class="tip-box">
+        <strong>¿Estás en iPhone?</strong> Abrí en <strong>Safari</strong> → tocá <strong>Compartir</strong> →
+        <strong>“Agregar a inicio”</strong> para tenerla como app nativa.
       </div>
     </div>
   </section>
 
-  <!-- App principal -->
-  <div id="view-app" class="app-shell hidden">
-    <header class="app-header">
-      <div class="header-left">
-        <img class="header-logo" src="./icon-192.png" alt="Logo de Pulso" />
-        <div style="min-width: 0;">
-          <div class="header-title">Pulso</div>
-          <div class="header-sub" id="user-email-label">Sincronizado</div>
-        </div>
-      </div>
-      <div style="display: flex; gap: 6px;">
-        <button type="button" class="icon-btn" id="refresh-rates-btn" title="Actualizar dólar" aria-label="Actualizar cotización del dólar">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 2v6h-6" />
-            <path d="M3 12a9 9 0 0 1 15-6.7L21 8" />
-            <path d="M3 22v-6h6" />
-            <path d="M21 12a9 9 0 0 1-15 6.7L3 16" />
-          </svg>
-        </button>
-        <button type="button" class="icon-btn" id="account-btn" title="Cuenta y ajustes" aria-label="Cuenta y ajustes">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="8" r="4" />
-            <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
-          </svg>
-        </button>
-      </div>
-    </header>
-
-    <main class="app-content">
-      <!-- Barra de captura inteligente -->
-      <form class="capture-form" id="quick-capture-form">
-        <input
-          id="quick-capture-input"
-          class="capture-input"
-          type="text"
-          placeholder="Ej: Gasté 15 dólares en almuerzo..."
-          autocomplete="off"
-        />
-        <button type="submit" class="capture-submit" aria-label="Agregar registro">↗</button>
-      </form>
-
-      <!-- Tab: Hoy -->
-      <section class="tab-panel active" id="tab-hoy">
-        <div class="summary-card">
-          <div class="card-kicker">
-            <span>Total del mes (en pesos)</span>
-            <span id="hoy-rate-tag">MEP</span>
-          </div>
-          <div class="big-amount" id="hoy-total-ars">$ 0</div>
-          <div class="amount-sub" id="hoy-breakdown">Cargando gastos...</div>
-          <div class="rate-chips" id="hoy-rates-strip"></div>
-        </div>
-
-        <div class="mini-stats">
-          <div class="stat-card">
-            <div class="stat-label">Tareas pendientes</div>
-            <div class="stat-value" id="hoy-pending-tasks">0</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-label">Materiales listos</div>
-            <div class="stat-value" id="hoy-materials-progress">0/0</div>
-          </div>
-        </div>
-
-        <div class="section-header">
-          <h2 class="section-title">Próximas tareas</h2>
-          <button type="button" class="section-action" id="hoy-add-task-btn">+ Nueva</button>
-        </div>
-        <div class="list-stack" id="hoy-tasks-list"></div>
-
-        <div class="section-header">
-          <h2 class="section-title">Últimos gastos</h2>
-          <button type="button" class="section-action" id="hoy-add-expense-btn">+ Gasto</button>
-        </div>
-        <div class="list-stack" id="hoy-expenses-list"></div>
-      </section>
-
-      <!-- Tab: Gastos -->
-      <section class="tab-panel" id="tab-gastos">
-        <div class="summary-card">
-          <div class="card-kicker">
-            <span>Total consolidado en ARS</span>
-            <span id="gastos-count">0 mov.</span>
-          </div>
-          <div class="big-amount" id="gastos-total-ars">$ 0</div>
-          <div class="amount-sub" id="gastos-breakdown"></div>
-          <div class="rate-chips" id="gastos-rate-selector">
-            <button type="button" class="chip active" data-rate-kind="MEP">MEP</button>
-            <button type="button" class="chip" data-rate-kind="BLUE">Blue</button>
-            <button type="button" class="chip" data-rate-kind="OFICIAL">Oficial</button>
-          </div>
-        </div>
-
-        <div class="cat-bars hidden" id="gastos-cat-bars"></div>
-
-        <div class="section-header">
-          <h2 class="section-title">Movimientos</h2>
-          <button type="button" class="section-action" id="gastos-add-btn">+ Agregar gasto</button>
-        </div>
-        <div class="list-stack" id="gastos-list"></div>
-      </section>
-
-      <!-- Tab: Tareas -->
-      <section class="tab-panel" id="tab-tareas">
-        <div class="section-header" style="margin-top: 2px;">
-          <h2 class="section-title">Tareas</h2>
-          <button type="button" class="section-action" id="tareas-add-btn">+ Nueva tarea</button>
-        </div>
-        <div class="filter-row" id="tareas-filter-row">
-          <button type="button" class="chip active" data-task-filter="PENDING">Pendientes</button>
-          <button type="button" class="chip" data-task-filter="ALL">Todas</button>
-          <button type="button" class="chip" data-task-filter="DONE">Completadas</button>
-        </div>
-        <div class="list-stack" id="tareas-list"></div>
-      </section>
-
-      <!-- Tab: Materiales -->
-      <section class="tab-panel" id="tab-materiales">
-        <div class="section-header" style="margin-top: 2px;">
-          <h2 class="section-title">Materiales diarios</h2>
-          <div style="display:flex; gap: 4px;">
-            <button type="button" class="section-action" id="materiales-reset-btn" style="color: var(--amber);">Reiniciar</button>
-            <button type="button" class="section-action" id="materiales-add-btn">+ Nuevo</button>
-          </div>
-        </div>
-        <div class="filter-row" id="materiales-filter-row">
-          <button type="button" class="chip active" data-mat-filter="ALL">Todos</button>
-          <button type="button" class="chip" data-mat-filter="DIARIO">Diario</button>
-          <button type="button" class="chip" data-mat-filter="TRABAJO">Trabajo</button>
-          <button type="button" class="chip" data-mat-filter="SALIDA">Salida</button>
-        </div>
-        <div class="list-stack" id="materiales-list"></div>
-      </section>
-    </main>
-
-    <!-- Navegación inferior -->
-    <nav class="bottom-nav" aria-label="Secciones de Pulso">
-      <button type="button" class="nav-tab active" data-tab="hoy">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />
-        </svg>
+  <!-- App Shell (idéntico a PulsoAppShell.kt) -->
+  <div id="view-app" class="app-layout hidden">
+    <!-- NavigationRail (tablet/PC) -->
+    <aside class="nav-rail" aria-label="Navegación lateral">
+      <button type="button" class="rail-item active" data-tab="hoy">
+        <span class="rail-pill"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>
         Hoy
       </button>
-      <button type="button" class="nav-tab" data-tab="gastos">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <line x1="12" y1="1" x2="12" y2="23" />
-          <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
-        </svg>
+      <button type="button" class="rail-item" data-tab="agenda">
+        <span class="rail-pill"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+        Agenda
+      </button>
+      <button type="button" class="rail-item" data-tab="gastos">
+        <span class="rail-pill"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></span>
         Gastos
       </button>
-      <button type="button" class="nav-tab" data-tab="tareas">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M9 11l3 3L22 4" />
-          <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
-        </svg>
+      <button type="button" class="rail-item" data-tab="tareas">
+        <span class="rail-pill"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
         Tareas
       </button>
-      <button type="button" class="nav-tab" data-tab="materiales">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
-          <line x1="3" y1="6" x2="21" y2="6" />
-          <path d="M16 10a4 4 0 0 1-8 0" />
-        </svg>
-        Materiales
+    </aside>
+
+    <div class="app-main">
+      <!-- Top Bar -->
+      <header class="top-bar">
+        <div class="top-brand">
+          <div class="avatar-circle" id="user-avatar-initial">P</div>
+          <div style="min-width: 0;">
+            <div class="top-title">Pulso</div>
+            <div class="top-status" id="top-sync-status">Cloud Sync activo</div>
+          </div>
+        </div>
+        <div class="top-actions">
+          <span class="status-chip hidden" id="top-currency-chip">ARS</span>
+          <button type="button" class="icon-btn sky" id="pc-hub-btn" title="Google Workspace y PC" aria-label="Google Workspace y PC">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </button>
+          <button type="button" class="icon-btn" id="settings-btn" title="Ajustes" aria-label="Ajustes">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="scroll-area">
+        <!-- TAB: HOY -->
+        <section class="tab-panel active" id="tab-hoy">
+          <div>
+            <div class="date-kicker" id="hoy-date-label">Hoy</div>
+            <h1 class="screen-heading">Resumen de hoy</h1>
+          </div>
+
+          <!-- Clima + Voz + Compartir -->
+          <div class="card">
+            <div class="row-between">
+              <div class="row-center" style="min-width: 0; flex: 1;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFB74D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+                <div style="min-width: 0;">
+                  <div style="font-weight: 600; font-size: 0.96rem;" id="hoy-weather-title">Clima y asistente diario</div>
+                  <div style="font-size: 0.77rem; color: var(--text-secondary);" id="hoy-weather-sub">Consultando pronóstico en vivo...</div>
+                </div>
+              </div>
+              <button type="button" class="btn-outlined" id="hoy-location-btn" style="padding: 6px 12px; color: var(--sky);">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/></svg>
+                Ubicación
+              </button>
+            </div>
+            <div class="weather-advice hidden" id="hoy-weather-advice"></div>
+            <div style="display: flex; gap: 10px; margin-top: 12px;">
+              <button type="button" class="btn-primary" id="hoy-speak-btn" style="flex: 1;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                <span id="hoy-speak-label">Escuchar mi día</span>
+              </button>
+              <button type="button" class="btn-outlined" id="hoy-share-btn" style="color: var(--sky);">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                Compartir
+              </button>
+            </div>
+          </div>
+
+          <!-- Summary 2-col Row: Gastos + Materiales -->
+          <div class="two-col">
+            <button type="button" class="summary-tile" id="hoy-goto-gastos">
+              <div class="tile-label" style="color: var(--emerald);">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                Gastos del mes
+              </div>
+              <div class="tile-amount" id="hoy-month-total">$ 0</div>
+              <div class="tile-sub" id="hoy-month-sub">En pesos (ARS)</div>
+            </button>
+
+            <button type="button" class="summary-tile" id="hoy-goto-materiales">
+              <div class="tile-label" style="color: var(--amber);">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>
+                Materiales
+              </div>
+              <div class="ring-row">
+                <div class="ring-wrap">
+                  <svg width="44" height="44" viewBox="0 0 44 44">
+                    <circle cx="22" cy="22" r="18" fill="none" stroke="#202838" stroke-width="4.5" />
+                    <circle id="hoy-ring-fill" cx="22" cy="22" r="18" fill="none" stroke="#2EE59D" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="113.1" stroke-dashoffset="113.1" />
+                  </svg>
+                  <span class="ring-text" id="hoy-ring-pct">0%</span>
+                </div>
+                <div>
+                  <div class="tile-amount" id="hoy-mats-count">0/0</div>
+                  <div class="tile-sub" style="color: var(--text-secondary);">Listos hoy</div>
+                </div>
+              </div>
+            </button>
+          </div>
+
+          <!-- Agenda de hoy (Google Calendar) -->
+          <div class="card">
+            <div class="row-between" style="margin-bottom: 10px;">
+              <div class="row-center">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#64B5F6" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <h2 style="font-size: 1.05rem;">Agenda de hoy</h2>
+              </div>
+              <button type="button" class="btn-outlined" id="hoy-open-agenda-btn" style="min-height: 40px; padding: 4px 10px; font-size: 0.78rem; color: var(--sky);">Ver todo</button>
+            </div>
+            <div id="hoy-calendar-content"></div>
+          </div>
+
+          <!-- Tareas pendientes -->
+          <div class="card">
+            <div class="row-between" style="margin-bottom: 10px;">
+              <div class="row-center">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2EE59D" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                <h2 style="font-size: 1.05rem;">Tareas pendientes</h2>
+              </div>
+              <button type="button" class="btn-outlined" id="hoy-add-task-btn" style="min-height: 40px; padding: 4px 10px; font-size: 0.78rem; color: var(--emerald);">+ Tarea</button>
+            </div>
+            <div class="list-stack" id="hoy-tasks-list"></div>
+          </div>
+        </section>
+
+        <!-- TAB: AGENDA -->
+        <section class="tab-panel" id="tab-agenda">
+          <div class="row-between">
+            <div>
+              <div class="sky-kicker">Google Calendar</div>
+              <h1 class="screen-heading" id="agenda-month-label">Calendario</h1>
+            </div>
+            <div class="row-center" style="gap: 2px;">
+              <a class="icon-btn sky" href="https://calendar.google.com" target="_blank" rel="noopener noreferrer" title="Abrir Google Calendar Web" aria-label="Abrir Google Calendar Web">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+              <button type="button" class="icon-btn sky hidden" id="agenda-refresh-btn" title="Sincronizar Calendar" aria-label="Sincronizar Calendar">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="day-strip" id="agenda-day-strip" aria-label="Selector de días"></div>
+
+          <div id="agenda-calendar-banner"></div>
+
+          <div class="list-stack" id="agenda-events-list"></div>
+
+          <div id="agenda-tasks-section" class="hidden">
+            <h2 style="font-size: 0.98rem; margin: 4px 0 8px; color: var(--emerald);">Tareas para este día</h2>
+            <div class="list-stack" id="agenda-tasks-list"></div>
+          </div>
+        </section>
+
+        <!-- TAB: GASTOS -->
+        <section class="tab-panel" id="tab-gastos">
+          <div class="row-between">
+            <h1 class="screen-heading">Control de gastos</h1>
+            <button type="button" class="icon-btn emerald" id="gastos-refresh-rate-btn" title="Actualizar cotización" aria-label="Actualizar cotización del dólar">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/></svg>
+            </button>
+          </div>
+
+          <div class="ars-hero">
+            <div class="row-between">
+              <span style="font-size: 0.74rem; font-weight: 700; color: var(--emerald); text-transform: uppercase; letter-spacing: 0.06em;">Total del mes en pesos</span>
+              <span class="badge badge-emerald" id="gastos-rate-badge">MEP</span>
+            </div>
+            <div class="ars-hero-total" id="gastos-total-ars">$ 0</div>
+            <div style="font-size: 0.8rem; color: var(--text-secondary);" id="gastos-breakdown">Sin gastos cargados</div>
+            <div class="chips-row" style="margin-top: 12px;" id="gastos-rate-row">
+              <button type="button" class="chip active" data-rate-kind="MEP">MEP</button>
+              <button type="button" class="chip" data-rate-kind="BLUE">Blue</button>
+              <button type="button" class="chip" data-rate-kind="OFICIAL">Oficial</button>
+            </div>
+          </div>
+
+          <div class="chips-row" id="gastos-filter-row">
+            <button type="button" class="chip active" data-exp-filter="ALL">Todos</button>
+            <button type="button" class="chip" data-exp-filter="ARS">Solo ARS</button>
+            <button type="button" class="chip" data-exp-filter="USD">Solo USD</button>
+          </div>
+
+          <div class="card hidden" id="gastos-cat-card">
+            <h2 style="font-size: 0.96rem; margin-bottom: 10px;">Desglose por categoría (ARS)</h2>
+            <div id="gastos-cat-bars" style="display: flex; flex-direction: column; gap: 10px;"></div>
+          </div>
+
+          <div class="list-stack" id="gastos-list"></div>
+        </section>
+
+        <!-- TAB: TAREAS Y MATERIALES -->
+        <section class="tab-panel" id="tab-tareas">
+          <h1 class="screen-heading" id="tareas-heading">Tareas pendientes</h1>
+
+          <div class="segmented" role="tablist">
+            <button type="button" class="seg-btn active" id="seg-tareas-btn" role="tab" aria-selected="true">Tareas</button>
+            <button type="button" class="seg-btn" id="seg-materiales-btn" role="tab" aria-selected="false">Materiales diarios</button>
+          </div>
+
+          <div id="subpanel-tareas" style="display: flex; flex-direction: column; gap: 12px;">
+            <div style="display: flex; gap: 8px;">
+              <button type="button" class="btn-outlined" id="tareas-sync-gtasks-btn" style="flex: 1; color: var(--sky);">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/></svg>
+                Sync Google Tasks
+              </button>
+              <button type="button" class="btn-outlined" id="tareas-open-pc-btn" style="color: var(--emerald);">Hub PC</button>
+            </div>
+            <div class="list-stack" id="tareas-pending-list"></div>
+            <div id="tareas-done-section" class="hidden">
+              <h2 style="font-size: 0.88rem; color: var(--text-secondary); margin: 4px 0 8px;">Completadas</h2>
+              <div class="list-stack" id="tareas-done-list"></div>
+            </div>
+          </div>
+
+          <div id="subpanel-materiales" class="hidden" style="flex-direction: column; gap: 12px;">
+            <div class="chips-row" id="materiales-filter-row">
+              <button type="button" class="chip active" data-mat-filter="ALL">Todos</button>
+              <button type="button" class="chip" data-mat-filter="DIARIO">Diario</button>
+              <button type="button" class="chip" data-mat-filter="TRABAJO">Trabajo</button>
+              <button type="button" class="chip" data-mat-filter="SALIDA">Salida</button>
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <button type="button" class="btn-outlined" id="materiales-reset-btn" style="flex: 1; color: var(--amber);">Reiniciar lista</button>
+              <button type="button" class="btn-outlined hidden" id="materiales-seed-btn" style="flex: 1; color: var(--emerald);">Cargar esenciales</button>
+            </div>
+            <div class="list-stack" id="materiales-list"></div>
+          </div>
+        </section>
+      </main>
+
+      <!-- FAB contextual -->
+      <button type="button" class="fab hidden" id="main-fab" aria-label="Agregar elemento">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
       </button>
-    </nav>
+
+      <!-- Persistent QuickCaptureBar + Bottom NavigationBar -->
+      <div class="bottom-chrome">
+        <div class="quick-capture-wrap">
+          <div class="undo-banner hidden" id="undo-banner">
+            <span id="undo-text">Registro creado</span>
+            <div class="undo-actions">
+              <button type="button" class="undo-btn" id="undo-btn">Deshacer</button>
+              <button type="button" class="icon-btn" id="undo-dismiss-btn" style="width:36px;height:36px;" aria-label="Cerrar aviso">✕</button>
+            </div>
+          </div>
+          <form class="capture-bar" id="quick-capture-form">
+            <input
+              id="quick-capture-input"
+              class="capture-input"
+              type="text"
+              placeholder='Escríbeme: ej. "Gasté 15000 en almuerzo, mañana 10hs dentista..."'
+              autocomplete="off"
+            />
+            <button type="button" class="capture-mic" id="capture-mic-btn" aria-label="Dictar por voz" title="Dictar por voz">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+            </button>
+            <button type="submit" class="capture-send" aria-label="Enviar captura">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+          </form>
+        </div>
+
+        <nav class="bottom-nav" aria-label="Navegación principal">
+          <button type="button" class="nav-item active" data-tab="hoy">
+            <span class="nav-pill"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>
+            Hoy
+          </button>
+          <button type="button" class="nav-item" data-tab="agenda">
+            <span class="nav-pill"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+            Agenda
+          </button>
+          <button type="button" class="nav-item" data-tab="gastos">
+            <span class="nav-pill"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></span>
+            Gastos
+          </button>
+          <button type="button" class="nav-item" data-tab="tareas">
+            <span class="nav-pill"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+            Tareas
+          </button>
+        </nav>
+      </div>
+    </div>
   </div>
 
-  <!-- Sheet modal reutilizable -->
+  <!-- Sheet / Dialog reutilizable -->
   <div id="sheet-backdrop" class="sheet-backdrop hidden" role="dialog" aria-modal="true">
-    <div class="sheet" id="sheet-content">
+    <div class="sheet">
       <div class="sheet-handle" aria-hidden="true"></div>
       <div id="sheet-body"></div>
     </div>
   </div>
 
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="snackbar" class="snackbar" role="status" aria-live="polite"></div>
 
-  <script type="module" src="./app.js?v=2"></script>
+  <script type="module" src="./app.js?v=3"></script>
 </body>
 </html>

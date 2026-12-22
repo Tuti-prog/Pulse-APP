@@ -1,9 +1,10 @@
-const CACHE_NAME = "pulso-pwa-v2";
+const CACHE_NAME = "pulso-pwa-v3";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
   "./styles.css",
   "./parser.js",
+  "./google-workspace.js",
   "./manifest.webmanifest",
   "./apple-touch-icon.png",
   "./icon-192.png",
@@ -29,12 +30,11 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
 
-  // Never cache Firebase, Google Auth, or DolarAPI calls.
   if (url.origin !== self.location.origin) return;
-  // Network-first for firebase-config.js, app.js, and HTML so updates land immediately.
+
   if (
-    url.pathname.endsWith("firebase-config.js") ||
-    url.pathname.endsWith("app.js") ||
+    url.pathname.endsWith(".js") ||
+    url.pathname.endsWith(".css") ||
     req.mode === "navigate"
   ) {
     event.respondWith(

@@ -23,7 +23,7 @@ import {
   serverTimestamp,
   writeBatch,
 } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-import { FIREBASE_CONFIG, FIRESTORE_DATABASE_ID } from "./firebase-config.js";
+import { FIREBASE_CONFIG, FIRESTORE_DATABASE_ID } from "./firebase-config.js?v=2";
 import { parseQuickCapture } from "./parser.js";
 
 const LOCAL_CONFIG_KEY = "pulso_web_firebase_override";

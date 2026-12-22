@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build-and-distribute:
@@ -75,6 +75,23 @@ jobs:
         run: |
           COMMIT_MSG=$(git log -1 --pretty=%s | tr '\r\n' ' ')
           echo "note=Build #${GITHUB_RUN_NUMBER} (${GITHUB_SHA::7}): ${COMMIT_MSG}" >> "$GITHUB_OUTPUT"
+
+      - name: Publicar APK en GitHub Releases (link fijo)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: v1.0.${{ github.run_number }}
+          RELEASE_NOTES: ${{ steps.release_notes.outputs.note }}
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk Pulso.apk
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" Pulso.apk --clobber
+          else
+            gh release create "$RELEASE_TAG" Pulso.apk \
+              --target "$GITHUB_SHA" \
+              --title "Pulso $RELEASE_TAG" \
+              --notes "$RELEASE_NOTES" \
+              --latest
+          fi
 
       - name: Subir APK a Firebase App Distribution
         uses: wzieba/Firebase-Distribution-Github-Action@v1

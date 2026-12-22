@@ -61,6 +61,33 @@
     }
     a { color: var(--blue); text-decoration: none; }
     a:hover { text-decoration: underline; }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+    .btn-download {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--emerald);
+      color: var(--bg);
+      font-weight: 700;
+      font-size: 0.96rem;
+      padding: 13px 22px;
+      border-radius: 14px;
+      text-decoration: none;
+    }
+    .btn-download:hover {
+      opacity: 0.92;
+      text-decoration: none;
+    }
+    .cta-note {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
   </style>
 </head>
 <body>
@@ -71,6 +98,13 @@
       Pulso es una aplicación Android personal para registrar gastos en ARS y USD, organizar tareas,
       controlar materiales diarios y sincronizar tu agenda con Google Workspace.
     </p>
+
+    <div class="cta-row">
+      <a class="btn-download" href="https://github.com/tuti-prog/Pulse-APP/releases/latest/download/Pulso.apk">
+        Descargar APK para Android
+      </a>
+      <span class="cta-note">Siempre descarga la última versión disponible.</span>
+    </div>
 
     <section class="grid">
       <div class="card">
